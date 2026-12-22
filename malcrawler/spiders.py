@@ -94,7 +94,7 @@ class _MalSpider(scrapy.Spider):
             message = f"Scrapy refused to send {failure.request.url} ({failure.value})."
             if self.source.obey_robots_txt:
                 message += (" The site's robots.txt does not allow this crawler there."
-                            " Try another source, e.g. --source jikan-edge (see README).")
+                            " Try another source, e.g. --source jikan-edge (see docs/sources.md).")
             raise self.stop("request_refused", message)
         if failure.check(HttpError):
             return f"HTTP {failure.value.response.status}"
